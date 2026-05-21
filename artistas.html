@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tres33 - Artistas y creadores.">
+    <title>Tres33 | Artistas</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body class="artists-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar nav-dark" id="main-nav">
+        <div class="nav-left">
+            <a href="artistas.html">Proyectos</a>
+            <a href="index.html#sobre-tres33">Sobre Tres33</a>
+            <a href="index.html#contacto">Contacto</a>
+        </div>
+
+        <div class="nav-center">
+            <div class="search-container">
+                <input type="text" id="artist-search" placeholder="busca un artista">
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <a href="index.html">
+                <img src="resources/Logo.png" alt="Tres33 Logo" class="nav-logo">
+            </a>
+        </div>
+    </nav>
+
+    <!-- ARTISTS GRID SECTION -->
+    <section class="artists-section">
+        <div class="artists-grid">
+            <div class="artist-card">
+                <img src="resources/Artistas/AEME_2.png" alt="AEME">
+                <div class="artist-info">
+                    <h3>AEME</h3>
+                    <span>Dirección de Arte</span>
+                </div>
+            </div>
+            <div class="artist-card" onclick="window.location.href='kapla.html'">
+                <img src="resources/Artistas/Kapla_2.png" alt="KAPLA">
+                <div class="artist-info">
+                    <h3>KAPLA</h3>
+                    <span>Talento Innato</span>
+                </div>
+            </div>
+            <div class="artist-card">
+                <img src="resources/Artistas/Anjelitou_2.png" alt="Anjelitou">
+                <div class="artist-info">
+                    <h3>Anjelitou</h3>
+                    <span>Fotografía Urbana</span>
+                </div>
+            </div>
+            <div class="artist-card">
+                <img src="resources/Artistas/Delfina_2.png" alt="Delfina">
+                <div class="artist-info">
+                    <h3>Delfina</h3>
+                    <span>Arte Conceptual</span>
+                </div>
+            </div>
+            <div class="artist-card">
+                <img src="resources/Artistas/Darko_2.jpg" alt="Darko">
+                <div class="artist-info">
+                    <h3>Darko</h3>
+                    <span>Ilustración Digital</span>
+                </div>
+            </div>
+            <div class="artist-card">
+                <img src="resources/Artistas/Zauccy_2.png" alt="Zauccy">
+                <div class="artist-info">
+                    <h3>Zauccy</h3>
+                    <span>Estilo & Diseño</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-logo-container">
+                    <span class="footer-logo">Tres33</span>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-social-column">
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram">
+                            <img src="resources/Ig.png" alt="Instagram">
+                        </a>
+                        <a href="#" aria-label="TikTok">
+                            <img src="resources/tik.png" alt="TikTok">
+                        </a>
+                        <a href="#" aria-label="Behance">
+                            <img src="resources/Be.png" alt="Behance">
+                        </a>
+                        <a href="#" aria-label="WhatsApp">
+                            <img src="resources/wa.png" alt="WhatsApp">
+                        </a>
+                    </div>
+                    <div class="footer-bottom">
+                        <p class="footer-slogan">Donde cada idea merece su corona.</p>
+                        <p class="footer-info">tres33@gmail.com · Medellín, Colombia</p>
+                        <p class="footer-social-links">Instagram | Behance | TikTok</p>
+                        <p class="footer-copy">© 2025 Tres33 · Todos los derechos reservados</p>
+                    </div>
+                </div>
+            </div>
+    </footer>
+
+    <script>
+        document.getElementById('artist-search').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                alert('Buscando artista: ' + this.value);
+            }
+        });
+    </script>
+</body>
+
+</html>

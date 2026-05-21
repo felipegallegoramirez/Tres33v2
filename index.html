@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tres33 - Explora proyectos creativos y conecta con artistas locales.">
+    <title>Tres33 | Proyectos Creativos</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="main-nav">
+        <div class="nav-left">
+            <a href="artistas.html">Proyectos</a>
+            <a href="index.html#sobre-tres33">Sobre Tres33</a>
+            <a href="index.html#contacto">Contacto</a>
+        </div>
+
+        <div class="nav-center">
+            <div class="search-container">
+                <input type="text" id="artist-search" placeholder="busca un artista">
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <a href="index.html">
+                <img src="resources/Logo.png" alt="Tres33 Logo" class="nav-logo">
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <picture>
+            <source media="(max-width: 768px)" srcset="resources/HeroCel.png">
+            <img src="resources/HeroPC.png" alt="Hero Art Piece" class="hero-bg-img">
+        </picture>
+        <div class="hero-phrase-container">
+            <img src="resources/Phrase.png" alt="Tres33 Phrase" class="hero-phrase">
+        </div>
+    </section>
+
+    <!-- EXISTING COLLAGE SECTION -->
+    <section class="collage-section" id="proyectos">
+        <div class="collage-container">
+            <!-- 1. Punta Izquierda -->
+            <div class="polaroid pos-1">
+                <img src="resources/Artistas/AEME_2.png" alt="[Obra de AEME]">
+            </div>
+
+            <!-- 2. King (Superior Derecha en Diamante) -->
+            <div class="polaroid pos-2">
+                <img src="resources/Artistas/Kapla_2.png" alt="[Obra de KAPLA]">
+            </div>
+
+            <!-- 3. Retrato Gorra (Superior Izquierda en Diamante) -->
+            <div class="polaroid pos-3">
+                <img src="resources/Artistas/Anjelitou_2.png" alt="[Obra de Anjelitou]">
+            </div>
+
+            <!-- 4. Grupo (Inferior Izquierda en Diamante) -->
+            <div class="polaroid pos-4">
+                <img src="resources/Artistas/Delfina_2.png" alt="[Obra de Delfina]">
+            </div>
+
+            <!-- 5. Vibra Oscura (Inferior Derecha en Diamante) -->
+            <div class="polaroid pos-5">
+                <img src="resources/Artistas/Darko_2.jpg" alt="[Obra de Darko]">
+            </div>
+
+            <!-- 6. Punta Derecha -->
+            <div class="polaroid pos-6">
+                <img src="resources/Artistas/Zauccy_2.png" alt="[Obra de Zauccy]">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="sobre-tres33">
+        <h2 class="about-title">
+            <span>Sobre</span>
+            <span>Tres33</span>
+        </h2>
+        <div class="about-content">
+            <p>Soy Emanuel Espinosa, creador de Tres33. Nací y vivo en Medellín, una ciudad que vibra con talento y
+                donde constantemente surgen nuevos artistas. Al crecer rodeado de esta energía, noté una necesidad:
+                muchos artistas tienen voz y talento, pero les falta ese impulso visual que los acompañe y les dé la
+                fuerza de ser vistos. De ahí nace Tres33, un proyecto donde pongo mi arte al servicio de otros, creando
+                imágenes y propuestas visuales que se convierten en una corona de apoyo para que los artistas puedan
+                mostrarse con autenticidad y dar un paso más en su camino.
+                <br><br>
+                Tres33 no es solo mi obra, es un puente: mi manera de aportar y compartir lo que sé para que otros
+                puedan brillar.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contacto">
+        <div class="contact-overlay"></div>
+        <div class="contact-wrapper">
+            <div class="contact-title-container">
+                <h2>Trabaja con <br><span class="blue-brand">Tres33</span></h2>
+            </div>
+            <div class="contact-container">
+                <h3 class="contact-card-title">Contacto</h3>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Nombre completo</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Solicitud</label>
+                        <textarea id="message" rows="1" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submit-contact">Enviar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-logo-container">
+                    <span class="footer-logo">Tres33</span>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-social-column">
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram">
+                            <img src="resources/Ig.png" alt="Instagram">
+                        </a>
+                        <a href="#" aria-label="TikTok">
+                            <img src="resources/tik.png" alt="TikTok">
+                        </a>
+                        <a href="#" aria-label="Behance">
+                            <img src="resources/Be.png" alt="Behance">
+                        </a>
+                        <a href="#" aria-label="WhatsApp">
+                            <img src="resources/wa.png" alt="WhatsApp">
+                        </a>
+                    </div>
+                    <div class="footer-bottom">
+                        <p class="footer-slogan">Donde cada idea merece su corona.</p>
+                        <p class="footer-info">tres33@gmail.com · Medellín, Colombia</p>
+                        <p class="footer-social-links">Instagram | Behance | TikTok</p>
+                        <p class="footer-copy">© 2025 Tres33 · Todos los derechos reservados</p>
+                    </div>
+                </div>
+            </div>
+    </footer>
+
+    <script>
+        // Simple search interaction placeholder
+        document.getElementById('artist-search').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                alert('Buscando: ' + this.value);
+            }
+        });
+
+        // Form submission placeholder
+        document.querySelector('.contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('¡Gracias por contactarnos! Te responderemos pronto.');
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>

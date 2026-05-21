@@ -1,0 +1,937 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+@import url('https://fonts.cdnfonts.com/css/dirtyline-36daysoftype-2022');
+@import url('https://fonts.cdnfonts.com/css/gravity');
+
+/* --- Reset y Estilos Base --- */
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    background-color: #000;
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    background-color: #0078FF;
+    height: 80px;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    font-family: 'Gravity', sans-serif;
+}
+
+.nav-left {
+    display: flex;
+    gap: 25px;
+    justify-content: flex-start;
+}
+
+.nav-left a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+    text-transform: lowercase;
+    font-family: 'Gravity', sans-serif;
+}
+
+.nav-left a:hover {
+    opacity: 0.7;
+}
+
+.nav-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
+}
+
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+    backdrop-filter: blur(5px);
+    transition: background 0.3s ease;
+    font-family: 'Gravity', sans-serif;
+}
+
+.search-container input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-container input:focus {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.nav-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.nav-logo {
+    height: 35px;
+    width: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+    transform: scale(1.05);
+}
+
+/* --- HERO --- */
+.hero {
+    width: 100%;
+    height: 80vh;
+    position: relative;
+    overflow: visible;
+}
+
+.hero picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.hero picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.65);
+    display: block;
+}
+
+.hero-phrase-container {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: 90%;
+    max-width: 550px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.hero-phrase {
+    width: 100%;
+    height: auto;
+    max-height: 160px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.9));
+}
+
+/* --- COLLAGE (Existing) --- */
+.collage-section {
+    padding: 80px 20px;
+    background: #000;
+    display: flex;
+    justify-content: center;
+}
+
+.collage-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 0.85 / 1.1;
+    transition: all 0.5s ease-in-out;
+}
+
+.polaroid {
+    position: absolute;
+    background: #fff;
+    padding: 12px 12px 45px 12px; /* Margen polaroid clásico */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: filter 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                box-shadow 0.4s ease;
+    cursor: pointer;
+    filter: grayscale(100%) contrast(110%) brightness(90%);
+    aspect-ratio: 1 / 1.25; /* Proporción más cercana a una polaroid real */
+    display: flex;
+    flex-direction: column;
+    --hover-transform: rotate(0deg) scale(1.08); /* Salto un poco más pronunciado */
+    overflow: hidden; /* Para el brillo interno */
+}
+
+.polaroid::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        to right, 
+        rgba(255,255,255,0) 0%, 
+        rgba(255,255,255,0.2) 50%, 
+        rgba(255,255,255,0) 100%
+    );
+    transform: skewX(-25deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+.polaroid:hover::after {
+    left: 150%;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 100%; /* Ajuste completo */
+    display: block;
+    pointer-events: none;
+    object-fit: cover;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.polaroid:hover {
+    filter: grayscale(0%) contrast(100%) brightness(100%);
+    z-index: 100 !important;
+    transform: var(--hover-transform) !important;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8);
+}
+
+/* --- SOBRE TRES33 --- */
+.about-section {
+    background-color: #000;
+    padding: 120px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-title {
+    font-family: 'Dirtyline 36Daysoftype 2022', sans-serif;
+    font-size: 4rem;
+    font-weight: 400;
+    line-height: 0.9;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.about-title span {
+    display: block;
+}
+
+.about-content {
+    font-size: 1rem;
+    color: #ccc;
+    max-width: 600px;
+}
+
+/* --- CONTACT SECTION --- */
+.contact-section {
+    position: relative;
+    padding: 180px 40px;
+    min-height: 140vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('resources/Contacto.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.contact-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45); /* slightly lighter overlay to match the image's blue tone */
+}
+
+.contact-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.contact-title-container h2 {
+    font-family: 'Dirtyline 36Daysoftype 2022', sans-serif;
+    font-size: 3.8rem;
+    line-height: 1.1;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.contact-title-container .blue-brand {
+    color: #0078FF; /* Vibrant blue matching the brand logo */
+}
+
+.contact-container {
+    position: relative;
+    background: rgba(0, 100, 240, 0.85); /* Vibrant translucent blue card as in the image */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 60px 50px;
+    border-radius: 30px; /* High border-radius */
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+}
+
+.contact-card-title {
+    font-family: 'Dirtyline 36Daysoftype 2022', sans-serif;
+    font-size: 3.8rem;
+    font-weight: 400;
+    text-align: center;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 45px;
+    letter-spacing: 1px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Generous gap as in the design */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group label {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+}
+
+.form-group input, .form-group textarea {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid #fff !important; /* Clean white bottom border line */
+    border-radius: 0 !important;
+    padding: 8px 0;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-group textarea {
+    resize: none;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-bottom-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.submit-btn {
+    background: #fff;
+    color: #0064F0;
+    border: none;
+    padding: 14px 45px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    align-self: center;
+    margin-top: 15px;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.submit-btn:hover {
+    background: #000;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* --- RESPONSIVE COLLAGE LOGIC (Recycled) --- */
+.pos-1 { width: 38%; top: 2%; left: 12%; transform: rotate(-3deg); z-index: 1; }
+.pos-2 { width: 42%; top: 4%; right: 10%; transform: rotate(6deg); z-index: 20; }
+.pos-3 { width: 40%; top: 26%; left: 15%; transform: rotate(10deg); z-index: 5; }
+.pos-4 { width: 42%; top: 28%; right: 4%; transform: rotate(-6deg); z-index: 5; }
+.pos-5 { width: 40%; bottom: 12%; left: 12%; transform: rotate(-4deg); z-index: 20; }
+.pos-6 { width: 40%; bottom: 10%; right: 10%; transform: rotate(8deg); z-index: 20; }
+
+@media (min-width: 992px) {
+    .collage-container { max-width: 850px; aspect-ratio: 1.8 / 1; }
+    .polaroid { width: 26%; }
+    
+    .pos-1 { 
+        top: 50%; left: 6%; 
+        transform: translateY(-50%) rotate(-5deg); 
+        --hover-transform: translateY(-50%) rotate(0deg) scale(1.05);
+        z-index: 1; 
+    }
+    .pos-2 { 
+        top: 5%; left: 52%; 
+        transform: rotate(4deg); 
+        --hover-transform: rotate(0deg) scale(1.05);
+        z-index: 20; 
+    }
+    .pos-3 { 
+        top: 3%; left: 28%; 
+        transform: rotate(-6deg); 
+        --hover-transform: rotate(0deg) scale(1.05);
+        z-index: 5; 
+    }
+    .pos-4 { 
+        bottom: 3%; left: 30%; 
+        transform: rotate(-4deg); 
+        --hover-transform: rotate(0deg) scale(1.05);
+        z-index: 5; 
+    }
+    .pos-5 { 
+        bottom: 5%; left: 56%; 
+        transform: rotate(6deg); 
+        --hover-transform: rotate(0deg) scale(1.05);
+        z-index: 20; 
+    }
+    .pos-6 { 
+        top: 50%; right: 3%; 
+        transform: translateY(-50%) rotate(3deg); 
+        --hover-transform: translateY(-50%) rotate(0deg) scale(1.05);
+        z-index: 21; 
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar { padding: 0 20px; }
+    .nav-left { display: none; }
+    .about-title { font-size: 3rem; }
+    .hero { height: 60vh; }
+    .hero-phrase-container { bottom: -30px; }
+    .hero-phrase { max-height: 100px; }
+    
+    /* Contact Responsive */
+    .contact-title-container h2 {
+        font-size: 2.2rem;
+    }
+    .contact-card-title {
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+    }
+    .contact-container {
+        padding: 40px 25px;
+        border-radius: 20px;
+    }
+    .contact-form {
+        gap: 25px;
+    }
+    .contact-section {
+        padding: 100px 20px;
+        min-height: 100vh;
+    }
+}
+
+/* --- ARTISTAS PAGE STYLES --- */
+.nav-dark {
+    background-color: #121416 !important;
+}
+
+.artists-section {
+    background-color: #000;
+    min-height: 100vh;
+}
+
+.artists-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0; /* Sin espacio entre fotos */
+    width: 100%;
+    margin: 0;
+}
+
+.artist-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: #111;
+    transition: transform 0.4s ease;
+    cursor: pointer;
+}
+
+.artist-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.4s ease;
+    filter: brightness(0.9);
+}
+
+.artist-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    transform: translateY(10px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.artist-info h3 {
+    font-family: 'Dirtyline 36Daysoftype 2022', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.artist-info span {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: #0078FF;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.artist-card:hover img {
+    transform: scale(1.05); /* Zoom más sutil */
+    filter: brightness(1);
+}
+
+.artist-card:hover .artist-info {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Responsive Grid */
+@media (max-width: 992px) {
+    .artists-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .artists-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- FOOTER STYLES --- */
+.footer {
+    background-color: #000;
+    padding: 80px 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    font-family: 'Gravity', sans-serif;
+}
+
+.footer-content {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 50px;
+    width: 100%;
+}
+
+.footer-logo-container {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.footer-logo {
+    font-family: 'Dirtyline 36Daysoftype 2022', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0px;
+    color: #fff;
+    line-height: 1;
+}
+
+.footer-divider {
+    width: 2px;
+    height: 120px;
+    background-color: #fff;
+    opacity: 0.8;
+}
+
+.footer-social-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 15px;
+}
+
+.footer-socials a {
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-socials a img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: filter 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: #0078FF;
+    transform: translateY(-3px);
+}
+
+.footer-socials a:hover img {
+    filter: invert(36%) sepia(87%) saturate(2059%) hue-rotate(203deg) brightness(101%) contrast(105%);
+}
+
+.footer-bottom {
+    text-align: left;
+    width: 100%;
+}
+
+.footer-bottom p {
+    margin-bottom: 2px;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.footer-slogan {
+    font-weight: 400 !important;
+    font-size: 0.85rem !important;
+    margin-bottom: 5px !important;
+}
+
+.footer-info, .footer-social-links {
+    letter-spacing: 0.5px;
+}
+
+.footer-copy {
+    margin-top: 5px !important;
+    font-size: 0.85rem !important;
+    opacity: 1;
+}
+
+/* Footer Responsive */
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .footer-logo-container, .footer-socials {
+        justify-content: center;
+    }
+    
+    .footer-divider {
+        width: 60px;
+        height: 2px;
+    }
+    
+    .footer-logo {
+        font-size: 2.2rem;
+    }
+}
+
+/* --- ARTIST PROFILE STYLES --- */
+.artist-profile-body {
+    background-color: #000;
+}
+
+.artist-profile-container {
+    padding: 100px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    margin-bottom: 120px;
+}
+
+.profile-image-wrapper {
+    flex: 1.2;
+    max-width: 650px;
+}
+
+.profile-image-wrapper img {
+    width: 100%;
+    border-radius: 50px;
+    display: block;
+    object-fit: cover;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h1 {
+    font-family: 'Dirtyline 36Daysoftype 2022', sans-serif;
+    font-size: 4rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: 0px;
+    margin-bottom: 5px;
+}
+
+.profile-info h2 {
+    font-family: 'Dirtyline 36Daysoftype 2022', sans-serif;
+    font-size: 2.5rem;
+    color: #ff0000;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    letter-spacing: 0px;
+}
+
+.profile-bio {
+    font-size: 0.9rem;
+    color: #eee;
+    margin-bottom: 40px;
+    max-width: 450px;
+    line-height: 1.5;
+    font-weight: 300;
+}
+
+.profile-socials {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease;
+}
+
+.social-item:hover {
+    opacity: 0.8;
+}
+
+.social-icon-box {
+    width: 36px;
+    height: 36px;
+    background-color: #ff0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.social-icon-box.yt {
+    background-color: #ff0000;
+}
+
+.social-icon-box.ig {
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 10px;
+}
+
+.social-icon-box svg {
+    width: 20px;
+    height: 20px;
+    fill: #fff;
+}
+
+/* Second section: Polaroid with "Antes" text */
+.polaroid-profile-section {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    margin-bottom: 120px;
+}
+
+.polaroid-wrapper {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 650px;
+}
+
+.text-strip {
+    font-family: 'Dirtyline 36Daysoftype 2022', sans-serif;
+    color: #ff0000;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    width: 100%;
+    left: 0;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+    position: absolute;
+    z-index: 15;
+    pointer-events: none;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.text-strip-top {
+    top: 0;
+    transform: translateY(-50%);
+}
+
+.text-strip-bottom {
+    bottom: 0;
+    transform: translateY(50%);
+}
+
+.polaroid-frame {
+    position: relative;
+    background: #fff;
+    padding: 20px 20px 80px 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+/* Hover rotation removed as requested */
+
+.polaroid-frame img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    filter: brightness(0.9) contrast(1.1);
+}
+
+/* Gallery row */
+.profile-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 100px;
+}
+
+.gallery-item {
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Responsive Profile */
+@media (max-width: 992px) {
+    .profile-section, .polaroid-profile-section {
+        flex-direction: column;
+        gap: 50px;
+        text-align: center;
+    }
+    
+    .profile-image-wrapper, .polaroid-wrapper {
+        max-width: 100%;
+    }
+
+    .profile-bio {
+        margin: 0 auto 40px auto;
+    }
+
+    .profile-socials {
+        align-items: center;
+    }
+
+    .text-strip {
+        font-size: clamp(1.6rem, 6vw, 2.5rem);
+    }
+    
+    .profile-info h1 { font-size: 3.5rem; }
+    .profile-info h2 { font-size: 2.2rem; }
+}
+
+@media (max-width: 600px) {
+    .profile-gallery {
+        grid-template-columns: 1fr;
+    }
+    .profile-info h1 { font-size: 2.8rem; }
+    .profile-info h2 { font-size: 1.8rem; }
+}
+
+/* Custom Red Footer for Artist Profile Pages */
+.artist-profile-body .footer {
+    background-color: #ff0000;
+    border-top: none;
+}
+
+.artist-profile-body .footer-socials a:hover img {
+    filter: brightness(0);
+}
