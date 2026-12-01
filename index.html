@@ -13,6 +13,11 @@
 
     <!-- NAVBAR -->
     <nav class="navbar" id="main-nav">
+        <button class="hamburger-menu" id="hamburger-btn" aria-label="Menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
         <div class="nav-left">
             <a href="artistas.html">Proyectos</a>
             <a href="index.html#sobre-tres33">Sobre Tres33</a>
@@ -48,32 +53,32 @@
         <div class="collage-container">
             <!-- 1. Punta Izquierda -->
             <div class="polaroid pos-1">
-                <img src="resources/Artistas/AEME_2.png" alt="[Obra de AEME]">
+                <img src="resources/Artistas/collage/aeme.webp" alt="Obra de AEME" width="900" height="900" loading="lazy" decoding="async">
             </div>
 
             <!-- 2. King (Superior Derecha en Diamante) -->
             <div class="polaroid pos-2">
-                <img src="resources/Artistas/Kapla_2.png" alt="[Obra de KAPLA]">
+                <img src="resources/Artistas/collage/kapla.webp" alt="Obra de KAPLA" width="900" height="900" loading="lazy" decoding="async">
             </div>
 
-            <!-- 3. Retrato Gorra (Superior Izquierda en Diamante) -->
+            <!-- 3. Superior izquierda -->
             <div class="polaroid pos-3">
-                <img src="resources/Artistas/Anjelitou_2.png" alt="[Obra de Anjelitou]">
+                <img src="resources/Artistas/collage/delfina.webp" alt="Obra de Delfina" width="900" height="900" loading="lazy" decoding="async">
             </div>
 
-            <!-- 4. Grupo (Inferior Izquierda en Diamante) -->
+            <!-- 4. Centro izquierda -->
             <div class="polaroid pos-4">
-                <img src="resources/Artistas/Delfina_2.png" alt="[Obra de Delfina]">
+                <img src="resources/Artistas/collage/anjelitou.webp" alt="Obra de Anjelitou" width="900" height="900" loading="lazy" decoding="async">
             </div>
 
             <!-- 5. Vibra Oscura (Inferior Derecha en Diamante) -->
             <div class="polaroid pos-5">
-                <img src="resources/Artistas/Darko_2.jpg" alt="[Obra de Darko]">
+                <img src="resources/Artistas/collage/darko.webp" alt="Obra de Darko" width="900" height="900" loading="lazy" decoding="async">
             </div>
 
             <!-- 6. Punta Derecha -->
             <div class="polaroid pos-6">
-                <img src="resources/Artistas/Zauccy_2.png" alt="[Obra de Zauccy]">
+                <img src="resources/Artistas/collage/zauccy.webp" alt="Obra de Zauccy" width="900" height="900" loading="lazy" decoding="async">
             </div>
         </div>
     </section>
@@ -100,7 +105,6 @@
 
     <!-- CONTACT SECTION -->
     <section class="contact-section" id="contacto">
-        <div class="contact-overlay"></div>
         <div class="contact-wrapper">
             <div class="contact-title-container">
                 <h2>Trabaja con <br><span class="blue-brand">Tres33</span></h2>
@@ -172,6 +176,28 @@
             alert('¡Gracias por contactarnos! Te responderemos pronto.');
             this.reset();
         });
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger-btn');
+        const navLeft = document.querySelector('.nav-left');
+
+        if (hamburger && navLeft) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLeft.classList.toggle('active');
+                document.body.style.overflow = navLeft.classList.contains('active') ? 'hidden' : '';
+            });
+
+            // Close menu when clicking on links
+            const navLinks = navLeft.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLeft.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
     </script>
 </body>
 
